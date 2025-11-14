@@ -1,0 +1,45 @@
+@model EspacioPresupuestos.Presupuestos;
+
+
+@{
+    ViewData["Title"] = "Detalle del Presupuesto";
+}
+
+<h2>Detalle del Presupuesto</h2>
+
+<!-- 🔹 Encabezado del presupuesto -->
+<div class="card mb-3 p-3 shadow-sm">
+    <p><strong>ID Presupuesto:</strong> @Model.IdPresupuesto</p>
+    <p><strong>Destinatario:</strong> @Model.nombreDestinatario</p>
+    <p><strong>Fecha de creación:</strong> @Model.FechaCreacion</p>
+</div>
+
+<!-- 🔹 Tabla con productos -->
+<h3>Productos asociados</h3>
+<table class="table table-bordered table-striped">
+    <thead class="table-light">
+        <tr>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var det in Model.detalle)
+        {
+            <tr>
+                <td>@det.producto.descripcion</td>
+                <td>@det.producto.precio</td>
+                <td>@det.cantidad</td>
+                <td>@(det.cantidad * det.producto.precio)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- 🔹 Total con IVA -->
+<p><strong>Total:</strong> @Model.MontoPresupuesto() </p>
+<p><strong>Total con IVA (21%):</strong> @Model.MontoPresupuestoConIva() </p>
+
+<a href="/Presupuestos" class="btn btn-secondary mt-3">Volver al listado</a>

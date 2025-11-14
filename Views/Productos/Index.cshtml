@@ -1,0 +1,22 @@
+@model List<EspacioProductos.Productos>
+
+<h2 class="text-center">Listado de Productos</h2>
+<table class="table table-striped">
+    <thead>
+        <tr class="table-primary">
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <th scope="row">@p.idProducto</th>
+                <td>@p.descripcion</td>
+                <td>@p.precio</td>
+            </tr>
+        }
+    </tbody>
+</table>
