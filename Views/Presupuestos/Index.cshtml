@@ -7,6 +7,8 @@
             <th>ID Presupuesto</th>
             <th>Nombre Destinatario</th>
             <th>Fecha de Creacion</th>
+            <th>Editar</th>
+            <th>Eliminar</th>
         </tr>
     </thead>
     <tbody>
@@ -14,9 +16,29 @@
         {
             <tr>
                 <th scope="row">@p.IdPresupuesto</th>
-                <td>@p.nombreDestinatario</td>
+                <td>@p.NombreDestinatario</td>
                 <td>@p.FechaCreacion</td>
+                <!-- Botón Editar -->
+                <td>
+                    <a asp-controller="Presupuestos" asp-action="Edit" asp-route-id="@p.IdPresupuesto"
+                       class="text-warning" title="Editar">
+                        <i class="bi bi-pencil-square fs-4"></i>
+                    </a>
+                </td>
+
+                <!-- Botón Eliminar -->
+                <td>
+                    <a asp-controller="Presupuestos" asp-action="Delete" asp-route-id="@p.IdPresupuesto"
+                       class="text-danger" title="Eliminar">
+                        <i class="bi bi-trash fs-4"></i>
+                    </a>
+                </td>
             </tr>
         }
     </tbody>
 </table>
+<div class="col text-center">
+   <a class="btn btn-success mt-3" asp-controller="Presupuestos" asp-action="Create">
+       (+) Crear Nuevo Presupuesto
+   </a>
+</div>

@@ -1,0 +1,22 @@
+@model EspacioProductos.Productos
+
+@{
+    ViewData["Title"] = "Crear Producto";
+}
+
+<h2>Crear Producto</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Descripción</label>
+        <input asp-for="Descripcion" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Precio</label>
+        <input asp-for="Precio" class="form-control" type="number" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

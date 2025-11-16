@@ -22,4 +22,37 @@ public class PresupuestosController : Controller
         if (presupuesto == null) return NotFound();
         return View(presupuesto);
     }
+
+    [HttpGet]
+    public ActionResult Create()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    public ActionResult Create(Presupuestos presupuesto)
+    {
+        if(!ModelState.IsValid) return View(presupuesto);
+        presupuestoRepository.Create(presupuesto);
+        return RedirectToAction("Index");
+    }
+
+    [HttpGet]
+    public IActionResult Delete(int id)
+    {
+        var presupuestoAEliminar = presupuestoRepository.GetByld(id);
+        if (presupuestoAEliminar == null) return NotFound();
+        return View(presupuestoAEliminar);
+        
+    }
+
+    [HttpPost]
+    public IActionResult DeleteConfirmed(int idPresupuesto)
+    {
+        
+        presupuestoRepository.Delete(idPresupuesto);
+        return RedirectToAction("Index");
+    }
+   
+    
 }

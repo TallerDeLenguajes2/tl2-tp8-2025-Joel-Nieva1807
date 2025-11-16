@@ -5,9 +5,9 @@ namespace EspacioPresupuestos;
 public class Presupuestos
 {
     public int IdPresupuesto { get; set; }
-    public string nombreDestinatario { get; set; }
+    public string NombreDestinatario { get; set; }
     public DateOnly FechaCreacion { get; set; }
-    public List<PresupuestoDetalle> detalle { get; set; }
+    public List<PresupuestoDetalle> Detalle { get; set; }
 
 
 
@@ -15,13 +15,13 @@ public class Presupuestos
     {
         int total = 0;
 
-        if (detalle != null)
+        if (Detalle != null)
         {
-            foreach (var d in detalle)
+            foreach (var d in Detalle)
             {
                 if (d.producto != null)
                 {
-                    total += d.cantidad * d.producto.precio;
+                    total += d.Cantidad * d.producto.Precio;
 
                 }
             }
@@ -38,12 +38,12 @@ public class Presupuestos
     {
         int cantidadTotal = 0;
 
-        if (detalle != null)
+        if (Detalle != null)
         {
-            foreach (var d in detalle)
+            foreach (var d in Detalle)
             {
 
-                cantidadTotal += d.cantidad;
+                cantidadTotal += d.Cantidad;
 
             }
         }

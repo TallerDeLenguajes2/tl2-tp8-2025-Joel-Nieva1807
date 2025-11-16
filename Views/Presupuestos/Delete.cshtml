@@ -1,0 +1,15 @@
+@model EspacioPresupuestos.Presupuestos
+
+
+<h2 class="text-center">Eliminar Producto</h2>
+<h3>Detalles del Producto a Eliminar</h2>
+<p><strong>ID:</strong> @Model.IdPresupuesto</p>
+<p><strong>Nombre del Destinatario:</strong> @Model.NombreDestinatario</p>
+<p><strong>Fecha de Creacion:</strong> @Model.FechaCreacion</p>
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="IdPresupuesto" />
+
+
+    <button type="submit" class="btn btn-danger">Eliminar Producto</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

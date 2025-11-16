@@ -17,8 +17,8 @@ public class ProductoRepository
 
             using (var command = new SqliteCommand(createQuery, conecction))
             {
-                command.Parameters.AddWithValue("@descripcion", producto.descripcion);
-                command.Parameters.AddWithValue("@precio", producto.precio);
+                command.Parameters.AddWithValue("@descripcion", producto.Descripcion);
+                command.Parameters.AddWithValue("@precio", producto.Precio);
                 command.ExecuteNonQuery(); //Ejecuta el comando SQL en la base de datos pero no devuelve filas. Devuelve un int con la cantidad de filas afectadas
             }
             conecction.Close();
@@ -35,8 +35,8 @@ public class ProductoRepository
             conecction.Open();
             using (var command = new SqliteCommand(updateQuery, conecction))
             {
-                command.Parameters.AddWithValue("@descripcion", producto.descripcion);
-                command.Parameters.AddWithValue("@precio", producto.precio);
+                command.Parameters.AddWithValue("@descripcion", producto.Descripcion);
+                command.Parameters.AddWithValue("@precio", producto.Precio);
                 command.Parameters.AddWithValue("@id", id);
                 command.ExecuteNonQuery();
             }
@@ -61,9 +61,9 @@ public class ProductoRepository
                 {
                     var producto = new Productos
                     {
-                        idProducto = Convert.ToInt32(reader["idProducto"]),
-                        descripcion = reader["Descripcion"].ToString(),
-                        precio = Convert.ToInt32(reader["Precio"])
+                        IdProducto = Convert.ToInt32(reader["idProducto"]),
+                        Descripcion = reader["Descripcion"].ToString(),
+                        Precio = Convert.ToInt32(reader["Precio"])
 
                     };
                     productos.Add(producto);
@@ -90,9 +90,9 @@ public class ProductoRepository
                     {
                         return new Productos
                         {
-                            idProducto = Convert.ToInt32(reader["idProducto"]),
-                            descripcion = reader["Descripcion"].ToString(),
-                            precio = Convert.ToInt32(reader["Precio"])
+                            IdProducto = Convert.ToInt32(reader["idProducto"]),
+                            Descripcion = reader["Descripcion"].ToString(),
+                            Precio = Convert.ToInt32(reader["Precio"])
 
                         };
                     }

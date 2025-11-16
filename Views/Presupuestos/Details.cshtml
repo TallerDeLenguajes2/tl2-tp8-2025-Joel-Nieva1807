@@ -5,17 +5,17 @@
     ViewData["Title"] = "Detalle del Presupuesto";
 }
 
-<h2>Detalle del Presupuesto</h2>
+<h2 class="text-center">Detalle del Presupuesto</h2>
 
 <!-- 🔹 Encabezado del presupuesto -->
 <div class="card mb-3 p-3 shadow-sm">
     <p><strong>ID Presupuesto:</strong> @Model.IdPresupuesto</p>
-    <p><strong>Destinatario:</strong> @Model.nombreDestinatario</p>
+    <p><strong>Destinatario:</strong> @Model.NombreDestinatario</p>
     <p><strong>Fecha de creación:</strong> @Model.FechaCreacion</p>
 </div>
 
 <!-- 🔹 Tabla con productos -->
-<h3>Productos asociados</h3>
+<h3 class="text-center">Productos asociados</h3>
 <table class="table table-bordered table-striped">
     <thead class="table-light">
         <tr>
@@ -26,13 +26,13 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (var det in Model.detalle)
+        @foreach (var det in Model.Detalle)
         {
             <tr>
-                <td>@det.producto.descripcion</td>
-                <td>@det.producto.precio</td>
-                <td>@det.cantidad</td>
-                <td>@(det.cantidad * det.producto.precio)</td>
+                <td>@det.producto.Descripcion</td>
+                <td>@det.producto.Precio</td>
+                <td>@det.Cantidad</td>
+                <td>@(det.Cantidad * det.producto.Precio)</td>
             </tr>
         }
     </tbody>

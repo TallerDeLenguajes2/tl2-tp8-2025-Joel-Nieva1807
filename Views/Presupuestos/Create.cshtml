@@ -1,0 +1,22 @@
+@model EspacioPresupuestos.Presupuestos
+
+@{
+    ViewData["Title"] = "Crear Presupuesto";
+}
+
+<h2>Crear Presupuesto</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Nombre del Destinatario</label>
+        <input asp-for="NombreDestinatario" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Fecha de Creacion</label>
+        <input asp-for="FechaCreacion" class="form-control" type="date" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

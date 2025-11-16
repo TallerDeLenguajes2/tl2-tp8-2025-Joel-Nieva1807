@@ -16,7 +16,7 @@ public class PresupuestoRepository
 
             using (var command = new SqliteCommand(createQuery, conecction))
             {
-                command.Parameters.AddWithValue("@nombreDestinatario", presupuesto.nombreDestinatario);
+                command.Parameters.AddWithValue("@nombreDestinatario", presupuesto.NombreDestinatario);
                 command.Parameters.AddWithValue("@fechaCreacion", presupuesto.FechaCreacion);
                 command.ExecuteNonQuery(); //Ejecuta el comando SQL en la base de datos pero no devuelve filas. Devuelve un int con la cantidad de filas afectadas
             }
@@ -63,7 +63,7 @@ public class PresupuestoRepository
                     var presupuesto = new Presupuestos
                     {
                         IdPresupuesto = Convert.ToInt32(reader["IdPresupuesto"]),
-                        nombreDestinatario = reader["NombreDestinatario"].ToString(),
+                        NombreDestinatario = reader["NombreDestinatario"].ToString(),
                         FechaCreacion = DateOnly.FromDateTime(Convert.ToDateTime(reader["FechaCreacion"]))
 
                     };
@@ -99,15 +99,15 @@ public class PresupuestoRepository
                         presupuesto = new Presupuestos
                         {
                             IdPresupuesto = Convert.ToInt32(reader["IdPresupuesto"]),
-                            nombreDestinatario = reader["NombreDestinatario"].ToString(),
+                            NombreDestinatario = reader["NombreDestinatario"].ToString(),
                             FechaCreacion = DateOnly.FromDateTime(Convert.ToDateTime(reader["FechaCreacion"])),
-                            detalle = new List<PresupuestoDetalle>() //siempre inicializar lista
+                            Detalle = new List<PresupuestoDetalle>() //siempre inicializar lista
                         };
                     }
                 }
 
             }
-            // 🔹 2. Traer los productos asociados (detalle)
+            // 2. Traer los productos asociados (detalle)
             using (var cmd = new SqliteCommand(queryDetalle, conecction))
             {
                 cmd.Parameters.AddWithValue("@id", id);
@@ -117,20 +117,20 @@ public class PresupuestoRepository
                     {
                         var producto = new Productos
                         {
-                            idProducto = Convert.ToInt32(reader["idProducto"]),
-                            descripcion = reader["Descripcion"].ToString(),
-                            precio = Convert.ToInt32(reader["Precio"])
+                            IdProducto = Convert.ToInt32(reader["idProducto"]),
+                            Descripcion = reader["Descripcion"].ToString(),
+                            Precio = Convert.ToInt32(reader["Precio"])
                         };
 
                         var det = new PresupuestoDetalle
                         {
                             idPresupuesto = Convert.ToInt32(reader["idPresupuesto"]),
-                            idProducto = producto.idProducto,
-                            cantidad = Convert.ToInt32(reader["Cantidad"]),
+                            idProducto = producto.IdProducto,
+                            Cantidad = Convert.ToInt32(reader["Cantidad"]),
                             producto = producto
                         };
 
-                        presupuesto.detalle.Add(det);
+                        presupuesto.Detalle.Add(det);
                     }
                 }
             }
