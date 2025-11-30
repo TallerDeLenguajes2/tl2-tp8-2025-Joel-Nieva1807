@@ -1,0 +1,33 @@
+@model EspacioAgregarDetalleViewModel.AgregarDetalleViewModel
+
+@{
+    ViewData["Title"] = "Agregar Producto al Presupuesto";
+}
+
+<h2>Agregar Producto al Presupuesto @Model.IdPresupuesto</h2>
+
+<form asp-action="AgregarProducto" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="IdPresupuesto" type="hidden" />
+
+    <div class="mb-3">
+        <label asp-for="IdProducto"></label>
+        <select asp-for="IdProducto" asp-items="Model.Productos" class="form-control">
+            <option value="">-- Seleccione un producto --</option>
+        </select>
+        <span asp-validation-for="IdProducto" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Cantidad"></label>
+        <input asp-for="Cantidad" type="number" min="1" class="form-control" />
+        <span asp-validation-for="Cantidad" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Agregar</button>
+    <a asp-action="Details" asp-route-id="@Model.IdPresupuesto" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

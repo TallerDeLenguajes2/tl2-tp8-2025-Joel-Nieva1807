@@ -6,10 +6,10 @@ using Microsoft.Data.Sqlite;
 using SQLitePCL;
 public class PresupuestoRepository
 {
-    private string cadenaConexion = "Data Source = Tienda.db";
+    private string cadenaConexion = "Data Source = Tienda2.db";
     public void Create(Presupuestos presupuesto) //Crear un nuevo Presupuesto. (recibe un objeto Presupuesto)
     {
-        string createQuery = "INSERT INTO Productos (NombreDestinatario, FechaCreacion) VALUES (@nombreDestinatario, @fechaCreacion)";
+        string createQuery = "INSERT INTO Presupuestos (NombreDestinatario, FechaCreacion) VALUES (@nombreDestinatario, @fechaCreacion)";
         using (var conecction = new SqliteConnection(cadenaConexion))
         {
             conecction.Open();
@@ -141,7 +141,7 @@ public class PresupuestoRepository
 
     public bool Delete(int id)//Eliminar un Presupuesto por ID
     {
-        string deleteQuery = "DELETE FROM Presupuestos WHERE idProducto = @id";
+        string deleteQuery = "DELETE FROM Presupuestos WHERE IdPresupuesto = @id";
         using (var conecction = new SqliteConnection(cadenaConexion))
         {
             conecction.Open();

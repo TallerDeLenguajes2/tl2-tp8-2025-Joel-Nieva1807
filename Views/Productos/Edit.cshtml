@@ -1,21 +1,31 @@
-@model EspacioProductos.Productos
+@model EspacioProductoViewModel.ProductoViewModel
 
+@{
+    ViewData["Title"] = "Editar Producto";
+}
 
 <h2>Editar Producto</h2>
 
 <form asp-action="Edit" method="post">
-    <input type="hidden" asp-for="IdProducto" />
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="IdProducto" />  @*Hidden permite enviar datos que no deben ser editados por el usuario, pero que el servidor necesita. (para editar, eliminar) *@
 
     <div class="mb-3">
-        <label>Descripción</label>
-        <input asp-for="Descripcion" class="form-control" required />
+        <label asp-for="Descripcion"></label>
+        <input asp-for="Descripcion" class="form-control" />
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label>Precio</label>
-        <input asp-for="Precio" class="form-control" type="number" required />
+        <label asp-for="Precio"></label>
+        <input asp-for="Precio" type="number" class="form-control" />
+        <span asp-validation-for="Precio" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <button type="submit" class="btn btn-primary">Aceptar</button>
     <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
 </form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -6,7 +6,7 @@ using SQLitePCL;
 
 public class ProductoRepository
 {
-    private string cadenaConexion = @"Data Source=C:\Users\nieva\Documents\practica_Taller_2\tp8\tl2-tp8-2025-Joel-Nieva1807\Tienda.db";
+    private string cadenaConexion = "Data Source = Tienda2.db";
 
     public void Create(Productos producto)
     {

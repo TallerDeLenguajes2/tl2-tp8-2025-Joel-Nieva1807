@@ -1,4 +1,4 @@
-@model EspacioPresupuestos.Presupuestos
+@model EspacioPresupuestoViewModel.PresupuestoCreateViewModel
 
 @{
     ViewData["Title"] = "Crear Presupuesto";
@@ -7,16 +7,24 @@
 <h2>Crear Presupuesto</h2>
 
 <form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
     <div class="mb-3">
-        <label>Nombre del Destinatario</label>
-        <input asp-for="NombreDestinatario" class="form-control" required />
+        <label asp-for="NombreDestinatario"></label>
+        <input asp-for="NombreDestinatario" class="form-control" />
+        <span asp-validation-for="NombreDestinatario" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label>Fecha de Creacion</label>
-        <input asp-for="FechaCreacion" class="form-control" type="date" required />
+        <label asp-for="FechaCreacion"></label>
+        <input asp-for="FechaCreacion" type="date" class="form-control" />
+        <span asp-validation-for="FechaCreacion" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar</button>
+    <button type="submit" class="btn btn-success">Crear</button>
     <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
 </form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

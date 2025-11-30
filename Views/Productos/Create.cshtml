@@ -1,22 +1,28 @@
-@model EspacioProductos.Productos
+@model EspacioProductoViewModel.ProductoViewModel;
 
 @{
     ViewData["Title"] = "Crear Producto";
-}
+} 
 
-<h2>Crear Producto</h2>
+<h2>Crear Productoo</h2>
 
 <form asp-action="Create" method="post">
     <div class="mb-3">
-        <label>Descripción</label>
-        <input asp-for="Descripcion" class="form-control" required />
+        <label asp-for="Descripcion"></label>
+        <input asp-for="Descripcion" class="form-control" />
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label>Precio</label>
-        <input asp-for="Precio" class="form-control" type="number" required />
+        <label asp-for="Precio"></label>
+        <input asp-for="Precio" type="number" class="form-control" />
+        <span asp-validation-for="Precio" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar</button>
+    <button type="submit" class="btn btn-primary">Crear</button>
     <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
 </form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
