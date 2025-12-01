@@ -1,25 +1,38 @@
-@model EspacioProductoViewModel.ProductoViewModel
+@model MVC.Models.Producto
 
 @{
     ViewData["Title"] = "Eliminar Producto";
 }
 
 <h2>Eliminar Producto</h2>
-<h3>Detalles del Producto a Eliminar</h3>
+<h3 class="text-danger">¿Está seguro que desea eliminar este producto?</h3>
+<hr />
 
-<p><strong>ID:</strong> @Model.IdProducto</p>
-<p><strong>Descripción:</strong> @Model.Descripcion</p>
-<p><strong>Precio:</strong> $@Model.Precio</p>
+<div>
+    <h4>Producto</h4>
+    <dl class="row">
+        
+        <dt class="col-sm-4">
+            Descripción del Producto
+        </dt>
+        <dd class="col-sm-8">
+            @Model.Descripcion
+        </dd>
 
-<form asp-action="DeleteConfirmed" method="post">
-    @Html.AntiForgeryToken()
+        <dt class="col-sm-4">
+            Precio Unitario
+        </dt>
+        <dd class="col-sm-8">
+            @Model.Precio
+        </dd>
+        
+    </dl>
 
-    <input type="hidden" asp-for="IdProducto" />
-
-    <button type="submit" class="btn btn-danger">Eliminar Producto</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
-</form>
-
-@section Scripts {
-    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
-}
+    <form asp-action="Delete">
+        
+        <input type="hidden" asp-for="IdProducto" />
+        
+        <input type="submit" value="Confirmar Eliminación" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-secondary">Cancelar y Volver a la lista</a>
+    </form>
+</div>

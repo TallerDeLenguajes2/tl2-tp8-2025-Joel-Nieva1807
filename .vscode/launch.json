@@ -9,7 +9,7 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
-            "program": "${workspaceFolder}/bin/Debug/net8.0/tl2-tp8-2025-Joel-Nieva1807.dll",
+            "program": "${workspaceFolder}/bin/Debug/net8.0/MVC.dll",
             "args": [],
             "cwd": "${workspaceFolder}",
             "stopAtEntry": false,

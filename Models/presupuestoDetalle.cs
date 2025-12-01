@@ -1,11 +1,14 @@
-using EspacioPresupuestos;
-using EspacioProductos;
-namespace EspacioPresupuestoDetalle;
+namespace MVC.Models;
 
-public class PresupuestoDetalle
-{
-    public int idPresupuesto { get; set; }
-    public int idProducto { get; set; }
-    public int Cantidad { get; set; }
-    public Productos producto { get; set; }
-}
+    // Esta clase representa un ítem dentro de un presupuesto (la relación N:M)
+    public class PresupuestoDetalle
+    {
+        // No siempre es necesario, pero es bueno si la tabla lo tiene
+        public int IdPresupuestoDetalle { get; set; } 
+        
+        // Relación con Producto
+        public Producto Producto { get; set; }
+        
+        // Cantidad de ese producto en este presupuesto
+        public int Cantidad { get; set; } 
+    }

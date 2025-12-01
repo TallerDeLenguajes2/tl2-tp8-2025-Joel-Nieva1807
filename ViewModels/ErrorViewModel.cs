@@ -1,4 +1,4 @@
-namespace tl2_tp8_2025_Joel_Nieva1807.Models;
+namespace MVC.ViewModels;
 
 public class ErrorViewModel
 {

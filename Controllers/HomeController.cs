@@ -1,8 +1,8 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using tl2_tp8_2025_Joel_Nieva1807.Models;
+using MVC.ViewModels;
 
-namespace tl2_tp8_2025_Joel_Nieva1807.Controllers;
+namespace MVC.Controllers;
 
 public class HomeController : Controller
 {
