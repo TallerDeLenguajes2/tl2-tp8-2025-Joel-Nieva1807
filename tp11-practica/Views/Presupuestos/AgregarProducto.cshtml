@@ -1,0 +1,60 @@
+@using SistemaVentas.Web.ViewModels
+@model AgregarProductoViewModel 
+
+
+@{
+    ViewData["Title"] = "Agregar Producto";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm col-md-8 offset-md-2"> @* Centrado un poco mejor *@
+        <div class="card-header bg-primary text-white">
+            @* Usamos el nombre que cargamos en el controlador para dar contexto *@
+            <h4 class="mb-0">Agregar ítem a: @Model.NombrePresupuesto</h4>
+        </div>
+        <div class="card-body">
+            <form asp-controller="Presupuestos" asp-action="AgregarProducto" method="post">
+                
+                @* 1. ID del presupuesto (Hidden vinculado al modelo) *@
+                <input type="hidden" asp-for="IdPresupuesto" />
+                @* Si quisieras conservar el nombre en caso de error, también podrías ponerlo hidden *@
+                <input type="hidden" asp-for="NombrePresupuesto" />
+
+                @* 2. DROPDOWN LIST (La gran mejora) *@
+                <div class="mb-3">
+                    <label asp-for="IdProducto" class="form-label"></label>
+                    
+                    @* asp-for: Vincula con la propiedad donde se guardará el ID seleccionado.
+                       asp-items: Carga automáticamente las opciones desde el SelectList del VM.
+                    *@
+                    <select asp-for="IdProducto" asp-items="Model.ListaProductos" class="form-select">
+                        <option value="">-- Seleccione un producto --</option>
+                    </select>
+                    
+                    @* Mensaje de error (ej: "Debe seleccionar un producto") *@
+                    <span asp-validation-for="IdProducto" class="text-danger"></span>
+                </div>
+
+                @* 3. CANTIDAD *@
+                <div class="mb-3">
+                    <label asp-for="Cantidad" class="form-label"></label>
+                    <input asp-for="Cantidad" class="form-control" placeholder="Ingrese cantidad" />
+                    <span asp-validation-for="Cantidad" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex gap-2 justify-content-end">
+                    <a asp-action="Details" asp-route-id="@Model.IdPresupuesto" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-cart-plus"></i> Añadir al Detalle
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

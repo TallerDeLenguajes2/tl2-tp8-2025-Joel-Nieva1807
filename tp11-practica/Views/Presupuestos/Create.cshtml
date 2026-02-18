@@ -1,0 +1,45 @@
+@using SistemaVentas.Web.ViewModels
+@model PresupuestoViewModel
+
+@{
+    ViewData["Title"] = "Nuevo Presupuesto";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6"> @* Limitamos el ancho para que se vea más centrado *@
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">@ViewData["Title"]</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Presupuestos" asp-action="Create" method="post">
+                        
+                        <div class="mb-3">
+                            <label asp-for="NombreDestinatario" class="form-label">Nombre del Destinatario</label>
+                            <input asp-for="NombreDestinatario" class="form-control" placeholder="Ej: Juan Pérez" />
+                            <span asp-validation-for="NombreDestinatario" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="FechaCreacion" class="form-label">Fecha de Creación</label>
+                            <input asp-for="FechaCreacion" type="date" class="form-control" />
+                            <span asp-validation-for="FechaCreacion" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-block">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-lg"></i> Crear Presupuesto
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

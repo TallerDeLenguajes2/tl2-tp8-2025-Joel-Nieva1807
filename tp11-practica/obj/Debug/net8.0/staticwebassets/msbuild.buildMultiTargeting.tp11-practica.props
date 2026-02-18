@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\tp11-practica.props" />
+</Project>

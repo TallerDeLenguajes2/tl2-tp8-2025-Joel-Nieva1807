@@ -1,0 +1,41 @@
+@using SistemaVentas.Web.ViewModels
+@model PresupuestoViewModel
+
+@{
+    ViewData["Title"] = "Editar Presupuesto";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+
+    <form asp-controller="Presupuestos" asp-action="Actualizar" method="post" class="shadow p-4 rounded bg-light">
+        @* 1. El ID oculto para que el servidor sepa qué registro editar *@
+        <input type="hidden" asp-for="IdPresupuesto" />
+
+        <div class="mb-3">
+            @* 2. Label vinculado a la propiedad del modelo *@
+            <label asp-for="NombreDestinatario" class="form-label">Destinatario</label>
+            <input asp-for="NombreDestinatario" class="form-control" />
+            @* 3. Mensaje de error automático si la validación falla *@
+            <span asp-validation-for="NombreDestinatario" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="FechaCreacion" class="form-label">Fecha de Creación</label>
+            <input asp-for="FechaCreacion" type="date" class="form-control" />
+            <span asp-validation-for="FechaCreacion" class="text-danger"></span>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-warning shadow-sm">
+                <i class="bi bi-save"></i> Guardar Cambios
+            </button>
+            <a asp-action="Index" class="btn btn-secondary shadow-sm">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @* Esto permite que las validaciones funcionen en el navegador sin recargar *@
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

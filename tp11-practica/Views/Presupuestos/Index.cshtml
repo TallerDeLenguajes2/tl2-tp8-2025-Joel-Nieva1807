@@ -1,0 +1,76 @@
+@using SistemaVentas.Web.ViewModels
+@model List<PresupuestoViewModel>
+
+@{
+    ViewData["Title"] = "Listado de Presupuestos";
+}
+
+@*Para mostrar el mensaje de excepcion en el index*@
+@if (TempData["MensajeError"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["MensajeError"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>@ViewData["Title"]</h2>
+        <a class="btn btn-success" asp-controller="Presupuestos" asp-action="Create">
+            <i class="bi bi-plus-circle"></i> Nuevo Presupuesto
+        </a>
+    </div>
+
+    <table class="table table-striped table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Destinatario</th>
+                <th>Fecha</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var presu in Model)
+            {
+                <tr>
+                    <td>@presu.IdPresupuesto</td>
+                    <td>@presu.NombreDestinatario</td>
+                    <td>@presu.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                    <td class="text-center">
+                        <div class="btn-group" role="group">
+                            @* 1. Ver Detalle (Muestra productos y montos) *@
+                            <a class="btn btn-info btn-sm text-white" 
+                               asp-action="Details" 
+                               asp-route-id="@presu.IdPresupuesto" title="Ver Detalles">
+                               Detalles
+                            </a>
+
+                            @* 2. Añadir Producto (La vista del select) *@
+                            <a class="btn btn-secondary btn-sm" 
+                               asp-action="AgregarProducto" 
+                               asp-route-id="@presu.IdPresupuesto" title="Agregar Producto">
+                               + Producto
+                            </a>
+
+                            @* 3. Editar Encabezado *@
+                            <a class="btn btn-primary btn-sm" 
+                               asp-action="Actualizar" 
+                               asp-route-id="@presu.IdPresupuesto">
+                               Editar
+                            </a>
+
+                            @* 4. Eliminar *@
+                            <a class="btn btn-danger btn-sm" 
+                               asp-action="Delete" 
+                               asp-route-id="@presu.IdPresupuesto">
+                               Borrar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

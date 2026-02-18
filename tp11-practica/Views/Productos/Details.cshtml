@@ -1,0 +1,40 @@
+@using SistemaVentas.Web.ViewModels
+@model ProductoViewModel
+
+@{
+    ViewData["Title"] = "Detalles del Producto";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Ficha del Producto #@Model.IdProducto</h4>
+                    <span class="badge bg-light text-dark">ID: @Model.IdProducto</span>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Descripción:</div>
+                        <div class="col-sm-8">@Model.Descripcion</div>
+                    </div>
+                    <hr />
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold">Precio Unitario:</div>
+                        <div class="col-sm-8 text-success fs-5">
+                            @Model.Precio.ToString("C")
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light d-flex gap-2">
+                    <a asp-action="Actualizar" asp-route-id="@Model.IdProducto" class="btn btn-primary">
+                        <i class="bi bi-pencil"></i> Editar Producto
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Volver al Listado
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

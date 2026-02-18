@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Sin Permisos - Productos";
+}
+
+<div class="row mt-5">
+    <div class="col-md-8 mx-auto text-center">
+        
+        <div class="card shadow border-danger mb-3">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Acción No Autorizada</h3>
+            </div>
+            <div class="card-body">
+                <h4 class="card-title mt-3">Acceso Restringido</h4>
+                
+                <p class="card-text mt-3">
+                    Usted no tiene los permisos necesarios para gestionar el catálogo de Productos.
+                </p>
+                <p class="text-muted">
+                    Esta sección es exclusiva para el perfil <strong>Administrador</strong>.
+                    Si cree que esto es un error, contacte a soporte.
+                </p>
+
+                <div class="mt-4 gap-2 d-flex justify-content-center">
+                    
+                    @* CORRECCIÓN 1: Volver al HOME (Lugar seguro), no al Index de Productos *@
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-house-door"></i> Ir al Inicio
+                    </a>
+
+                    @* CORRECCIÓN 2: Agregamos botón de Logout *@
+                    <a asp-controller="Login" asp-action="Logout" class="btn btn-danger">
+                        <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

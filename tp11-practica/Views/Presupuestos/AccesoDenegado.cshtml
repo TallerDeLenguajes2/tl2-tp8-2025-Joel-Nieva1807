@@ -1,0 +1,35 @@
+@{
+    ViewData["Title"] = "Acceso Denegado";
+}
+
+<div class="row mt-5">
+    <div class="col-md-8 mx-auto text-center">
+        
+        <h1 class="text-danger display-1 fw-bold">
+            <i class="bi bi-shield-lock-fill"></i> 403
+        </h1>
+        <h2 class="text-danger mb-4">Acceso Denegado</h2>
+        <hr />
+
+        <h3>Lo sentimos.</h3>
+        
+        <p class="lead">
+            Su rol de <strong>Cliente</strong> no tiene permisos para acceder a esta funcionalidad.
+            <br />
+            Esta sección está reservada para usuarios con el rol de <strong>Administrador</strong>.
+        </p>
+
+        <div class="mt-4 gap-2 d-flex justify-content-center">
+            @* Botón para volver al listado *@
+            <a asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-arrow-left"></i> Volver al Listado
+            </a>
+
+            @* Botón para cerrar sesión *@
+            <a asp-controller="Login" asp-action="Logout" class="btn btn-secondary">
+                <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+            </a>
+        </div>
+
+    </div>
+</div>
